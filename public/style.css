@@ -23,7 +23,6 @@ body {
     background: var(--bg-color);
     color: var(--txt-color);
     font-family: 'Courier New', monospace;
-    /*overflow: hidden;*/
 }
 
 a {

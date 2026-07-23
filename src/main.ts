@@ -8,11 +8,12 @@ registerComponent();
         runEffects();
     });
 
-    let intervalIds = [];
+    const intervalIds: number[] = [];
 
-    function runEffects() {
-        const content = document.querySelector('.noise-container');
-        const scanLines = document.querySelector('.scanlines');
+    function runEffects(): void {
+        const content = document.querySelector<HTMLElement>('.noise-container')!;
+        const scanLines = document.querySelector<HTMLElement>('.scanlines')!;
+
         for (let i = 0; i < 100; i++) {
             const refreshIntervalId = setInterval(() => {
                 const noise = document.createElement('div');
@@ -33,10 +34,10 @@ registerComponent();
         scanLines.classList.remove('.scanlines-none');
     }
 
-    function removeEffects() {
+    function removeEffects(): void {
         const noises = document.querySelectorAll('.noise');
-        const noiseContainer = document.querySelector('.noise-container');
-        const scanLines = document.querySelector('.scanlines');
+        const scanLines = document.querySelector<HTMLElement>('.scanlines')!;
+
         for (const noise of noises) {
             noise.remove();
         }
@@ -45,13 +46,15 @@ registerComponent();
             clearInterval(intervalId);
         }
 
+        intervalIds.length = 0;
+
         scanLines.classList.add('.scanlines-none');
         scanLines.classList.remove('.scanlines');
     }
 
     let effectOn = true;
 
-    function toggleEffects() {
+    function toggleEffects(): void {
         if (effectOn) {
             effectOn = false;
             removeEffects();
@@ -61,7 +64,7 @@ registerComponent();
         }
     }
 
-    const toggleEffectsBtn = document.querySelector('#toggle-effects');
+    const toggleEffectsBtn = document.querySelector<HTMLButtonElement>('#toggle-effects')!;
 
     toggleEffectsBtn.addEventListener('click', toggleEffects);
 
