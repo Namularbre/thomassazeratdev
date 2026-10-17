@@ -1,0 +1,28 @@
+extends layout
+
+block body
+    .container
+        h1.command-title > whoami
+
+    .container
+        h5 Who am I ?
+        .bordered
+            p
+                | I'm a Computer Science student bravely juggling between coding, debugging, and pretending I understand complex algorithms,
+                | all while working as a web developer at Crédit Agricole and studying at 3IL Ingénieurs.
+            p
+                | I'm into pretty much everything in CS: programming, neural networks, DEVOPS, and shouting at my terminal
+                | when things go wrong (so, basically, full-stack developer life).
+
+    .container
+        h5 Side projects
+        .bordered
+            p In my free time, I tinker with random side projects like:
+            ul.stylized-ul
+                each project in sideProjects
+                    li= project
+            p
+                | Curious? My GitHub is
+                |
+                a(href="https://github.com/Namularbre/") right here
+                |  - go ahead, judge my code (gently).

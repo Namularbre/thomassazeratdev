@@ -1,0 +1,29 @@
+extends layout
+
+block body
+    .container
+        h1.command-title > cat experience.log
+
+    .container
+        h5 Work experience
+        .bordered
+            p I've already created future legacy code in different places:
+            ul.timeline
+                each job in jobs
+                    li.bordered
+                        h3 #{job.title} - #{job.company}
+                        p.muted #{job.context}
+                        p.timestamp [#{job.timestamp}]
+                        p= job.description
+                        ul.stylized-ul
+                            each technology in job.technologies
+                                li= technology
+
+    .container
+        h5 Education
+        ul.timeline
+            each degree in degrees
+                li.bordered
+                    h3 #{degree.title} - #{degree.school}
+                    p.timestamp [#{degree.timestamp}]
+                    p= degree.description

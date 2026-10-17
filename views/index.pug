@@ -1,0 +1,29 @@
+extends layout
+
+block body
+    .container
+        p.hint Note: this website is better on a computer screen !
+        h1.bordered.welcome(data-command="./welcome_script.sh") Thomas SAZERAT dev
+
+    .container
+        h5 What is this website ?
+        .bordered
+            p Hello there ! Welcome to my humble digital lair where pixels come to retire and code occasionally works on the first try (but mostly doesn't).
+            p Feel free to snoop around and discover my projects, my passions, and probably more than you ever wanted to know about a random dev on the internet.
+            p PS: This old-school look? Totally on purpose. Definitely not because I can't design.
+
+    .container
+        h5 What do you want to see ?
+        ul.bordered.menu
+            li
+                a(href="/whoami") > whoami
+                span.muted  - who is behind this terminal
+            li
+                a(href="/experience") > experience
+                span.muted  - where I wrote future legacy code
+            li
+                a(href="/stack") > stack
+                span.muted  - the technologies I use
+
+block scripts
+    script(src="/scripts/welcome.js" type="text/javascript")
