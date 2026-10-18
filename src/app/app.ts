@@ -1,6 +1,6 @@
 import path from "node:path";
 
-import express from "express";
+import express, { type Express } from "express";
 import helmet from "helmet";
 
 import logMiddleware from "../middlewares/logMiddleware";
@@ -8,7 +8,7 @@ import logMiddleware from "../middlewares/logMiddleware";
 import homeRouter from "../routers/homeRouter";
 import HomeController from "../controllers/HomeController";
 
-const app = express();
+const app: Express = express();
 
 app.set("view engine", "pug");
 app.set("views", path.join(process.cwd(), "views"));

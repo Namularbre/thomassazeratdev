@@ -1,8 +1,8 @@
-import express from "express";
+import express, { type Router } from "express";
 
 import HomeController from "../controllers/HomeController";
 
-const homeRouter = express.Router();
+const homeRouter: Router = express.Router();
 
 homeRouter.get("/", HomeController.index);
 
