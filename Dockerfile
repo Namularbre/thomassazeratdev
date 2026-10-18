@@ -2,7 +2,9 @@ FROM denoland/deno:2.9.7 AS builder
 
 WORKDIR /app
 COPY package*.json ./
-RUN deno install --allow-scripts=npm:esbuild
+# esbuild's postinstall must stay blocked: on Linux it swaps bin/esbuild for
+# the native binary, which deno task then fails to run as JavaScript
+RUN deno install
 COPY . .
 # type-checks and bundles the server with tsc + esbuild
 RUN deno task build

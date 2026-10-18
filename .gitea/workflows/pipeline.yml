@@ -21,7 +21,7 @@ jobs:
           cache: true
 
       - name: Install dependencies
-        run: deno install --allow-scripts=npm:esbuild
+        run: deno install
 
       - name: Build
         run: deno task build
