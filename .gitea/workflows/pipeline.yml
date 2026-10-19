@@ -35,12 +35,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@v3
-
+      # use the docker daemon as builder: a docker-container builder has its own DNS
+      # and can't resolve the Tailscale (MagicDNS) name of the registry
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
         with:
+          driver: docker
           install: true
 
       - name: Login to Gitea Registry
