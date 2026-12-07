@@ -1,0 +1,34 @@
+mixin navLink(href, label)
+    li
+        a(href=href class=(currentPath === href ? "active" : undefined)) #{label}
+
+doctype html
+
+html(lang="en")
+    head
+        meta(charset="utf-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+        //- Keep this site out of search engines
+        meta(name="robots" content="noindex, nofollow")
+        title #{title} | Thomas SAZERAT dev
+        link(href="/style.css" rel="stylesheet" type="text/css")
+    body
+        .noise-container(aria-hidden="true")
+
+        header.container.header
+            a.logo(href="/") ~/thomas-sazerat
+            nav
+                ul.nav
+                    +navLink("/", "home")
+                    +navLink("/whoami", "whoami")
+                    +navLink("/experience", "experience")
+                    +navLink("/stack", "stack")
+            button.btn#toggle-effects(type="button" aria-pressed="true") Toggle effects
+
+        main
+            block body
+
+        include shared/footer
+
+        script(src="/scripts/effects.js" type="text/javascript")
+        block scripts

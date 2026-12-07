@@ -1,0 +1,14 @@
+extends layout
+
+block body
+    .container
+        h1.command-title > ls ~/stack
+
+    .container
+        h5 Technologies I use
+        .bordered
+            ul.grid
+                each technology in technologies
+                    li.bordered
+                        h3.language-name= technology.name
+                        p= technology.description

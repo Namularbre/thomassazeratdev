@@ -7,6 +7,7 @@
     /*Default theme*/
     --bg-color: #282828;
     --txt-color: #33ff00;
+    --muted-color: #1fa300;
 
     /*Global*/
     --default-margin: 1em;
@@ -14,6 +15,7 @@
     --lighter-margin: 1em;
     --default-padding: 0.75em;
     --default-border: 1px dashed var(--txt-color);
+    --max-width: 960px;
 }
 
 /*
@@ -23,12 +25,57 @@ body {
     background: var(--bg-color);
     color: var(--txt-color);
     font-family: 'Courier New', monospace;
-    /*overflow: hidden;*/
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+h1 {
+    font-size: 2em;
+    text-shadow: 0 0 6px var(--txt-color);
+}
+
+h3 {
+    font-size: 1.15em;
+}
+
+h5 {
+    font-size: 1em;
+    margin-bottom: 0.5em;
+}
+
+h5::before {
+    content: "# ";
+}
+
+p + p {
+    margin-top: 0.75em;
 }
 
 a {
     text-decoration: underline;
     color: var(--txt-color);
+}
+
+a:hover,
+a:focus-visible {
+    background: var(--txt-color);
+    color: var(--bg-color);
+    outline: none;
+}
+
+::selection {
+    background: var(--txt-color);
+    color: var(--bg-color);
+}
+
+.muted {
+    color: var(--muted-color);
 }
 
 .bordered {
@@ -37,7 +84,9 @@ a {
 }
 
 .container {
-    margin: var(--default-margin);
+    margin: var(--default-margin) auto;
+    max-width: var(--max-width);
+    width: calc(100% - 2 * var(--default-margin));
     position: relative;
     z-index: 1;
     padding: var(--default-padding);
@@ -48,8 +97,84 @@ a {
 */
 @media only screen and (max-width: 480px) {
     .container {
-        margin: var(--mobile-margin);
+        width: calc(100% - 2 * var(--mobile-margin));
     }
+}
+
+/*
+    Header & navigation
+ */
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--default-padding);
+    border-bottom: var(--default-border);
+}
+
+.logo {
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--default-padding);
+    flex: 1;
+}
+
+.nav a::before {
+    content: "./";
+}
+
+.nav a.active {
+    background: var(--txt-color);
+    color: var(--bg-color);
+}
+
+.footer {
+    border-top: var(--default-border);
+    text-align: center;
+}
+
+/*
+    Home
+ */
+.hint {
+    margin-bottom: var(--default-padding);
+    font-size: 0.85em;
+}
+
+.menu li + li {
+    margin-top: 0.5em;
+}
+
+.command-title::after,
+.welcome.typing::after {
+    content: "_";
+    animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/*
+    Lists of jobs / degrees
+ */
+.timeline > li + li {
+    margin-top: var(--default-margin);
+}
+
+.timeline {
+    margin-top: var(--default-padding);
+}
+
+.timestamp {
+    font-weight: bold;
 }
 
 /*This class is used for technologies in work experiences*/
@@ -58,6 +183,15 @@ a {
     margin: var(--lighter-margin);
 }
 
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--default-padding);
+}
+
+/*
+    Noise effect
+ */
 .noise-container {
     position: fixed;
     top: 0;
@@ -80,9 +214,16 @@ a {
 .btn {
     background-color: var(--bg-color);
     color: var(--txt-color);
+    font-family: inherit;
     cursor: pointer;
     border: var(--default-border);
     padding: var(--default-padding);
+}
+
+.btn:hover,
+.btn:focus-visible {
+    background-color: var(--txt-color);
+    color: var(--bg-color);
 }
 
 /*row-lg make a row only if we are on a large screen*/
@@ -103,4 +244,10 @@ a {
     text-align: center;
     font-weight: bold;
     font-family: 'Courier New', monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .command-title::after {
+        animation: none;
+    }
 }

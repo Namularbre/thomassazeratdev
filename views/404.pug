@@ -1,0 +1,9 @@
+extends layout
+
+block body
+    .container
+        h1.command-title > cd #{url}
+        .bordered
+            p bash: cd: #{url}: No such file or directory
+            p
+                a(href="/") cd ~

@@ -1,0 +1,6 @@
+.idea
+.gitea
+docker-compose.dev.yml
+node_modules
+dist
+.github
