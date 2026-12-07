@@ -8,16 +8,24 @@ type LogFormat = {
     date: string;
     method: string;
     url: string;
+    durationMs: number;
+    status: number;
 }
 
-function logMiddleware(req: Request, _res: Response, next: NextFunction): void {
-    const log: LogFormat = {
-        date: new Date().toDateString(),
-        method: req.method,
-        url: req.url,
-    }
+function logMiddleware(req: Request, res: Response, next: NextFunction): void {
+    const start = Date.now();
 
-    console.log(log);
+    res.on('finish', () => {
+        const log: LogFormat = {
+            date: new Date().toISOString(),
+            method: req.method,
+            url: req.url,
+            status: res.statusCode,
+            durationMs: Date.now() - start,
+        };
+
+        console.log(log);
+    });
 
     next();
 }
