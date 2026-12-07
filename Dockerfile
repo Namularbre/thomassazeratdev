@@ -7,7 +7,7 @@ COPY . .
 # type-checks and bundles the server with tsc + esbuild
 RUN npm run build
 
-FROM node:24-alpine AS runner
+FROM node:26-alpine AS runner
 
 WORKDIR /app
 ENV NODE_ENV=production
